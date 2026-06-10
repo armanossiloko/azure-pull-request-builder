@@ -1,0 +1,83 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Dev Server (npm start)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run start",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Build (production)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run build",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Build (development)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run build:dev",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Clean",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run clean",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Package Extension",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run package",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Bump & Package (patch)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run bump-and-package",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Bump & Package (minor)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run bump-and-package -- minor",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Bump & Package (major)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run bump-and-package -- major",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Publish Extension",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run publish",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Package Extension (dev)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx tfx extension create --manifest-globs vss-extension-dev.json",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Debug bump-and-package script",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/bump-and-package.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

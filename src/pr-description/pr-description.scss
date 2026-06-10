@@ -1,0 +1,194 @@
+@import "azure-devops-ui/Core/_platformCommon.scss";
+
+// ── Layout shell ─────────────────────────────────────────────────────────────
+
+.prdb {
+  padding: 16px;
+  max-width: 600px;
+  box-sizing: border-box;
+}
+
+.prdb__card {
+  background-color: $backgroundColor;
+  border: 1px solid $subtleBorderColor;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prdb__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Separator ────────────────────────────────────────────────────────────────
+
+.prdb__sep {
+  height: 1px;
+  background-color: $subtleBorderColor;
+  flex-shrink: 0;
+}
+
+// ── Header ───────────────────────────────────────────────────────────────────
+
+.prdb__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.prdb__header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: $communication-background;
+  border-radius: 4px;
+  flex-shrink: 0;
+  color: #fff; // white icon on communication-blue is correct in both light + dark
+
+  .fabric-icon {
+    font-size: 15px;
+    color: #fff;
+  }
+}
+
+.prdb__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: $primary-text;
+  line-height: 1.3;
+}
+
+.prdb__subtitle {
+  font-size: 11px;
+  color: $secondary-text;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+// ── Sections ─────────────────────────────────────────────────────────────────
+
+.prdb__section {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prdb__section--action {
+  align-items: flex-start;
+}
+
+// ── Section label ─────────────────────────────────────────────────────────────
+
+.prdb__section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: $secondary-text;
+}
+
+// ── Pipeline ─────────────────────────────────────────────────────────────────
+
+.prdb__pipeline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.prdb__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  // Neutral tint that reads in both light (very light grey) and dark (slightly lighter than bg)
+  background-color: rgba(128, 128, 128, 0.08);
+  border: 1px solid $subtleBorderColor;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.prdb__step-icon {
+  display: flex;
+  align-items: center;
+  color: $communication-background;
+
+  .fabric-icon {
+    font-size: 11px;
+  }
+}
+
+.prdb__step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: $primary-text;
+}
+
+.prdb__step-arrow {
+  font-size: 16px;
+  font-weight: 300;
+  color: $secondary-text;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+// ── Mode badge ────────────────────────────────────────────────────────────────
+
+.prdb__mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  align-self: flex-start;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+
+  .fabric-icon {
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  // Neutral / "replace" state — muted pill
+  &--replace {
+    background-color: rgba(128, 128, 128, 0.08);
+    border: 1px solid $subtleBorderColor;
+    color: $secondary-text;
+  }
+
+  // Active / "append" state — outlined in communication blue
+  &--append {
+    background-color: transparent;
+    border: 1px solid $communication-background;
+    color: $communication-background;
+  }
+}
+
+// ── Status ────────────────────────────────────────────────────────────────────
+
+.prdb__status {
+  padding: 14px 18px;
+  animation: prdb-fade-slide 200ms ease both;
+}
+
+.prdb__status--loading {
+  display: flex;
+  align-items: center;
+}
+
+@keyframes prdb-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

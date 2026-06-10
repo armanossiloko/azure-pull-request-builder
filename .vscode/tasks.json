@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: clean",
+      "type": "npm",
+      "script": "clean",
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: build",
+      "type": "npm",
+      "script": "build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "npm: build:dev",
+      "type": "npm",
+      "script": "build:dev",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "npm: start",
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: package",
+      "type": "npm",
+      "script": "package",
+      "dependsOn": [],
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "npm: bump-and-package",
+      "type": "npm",
+      "script": "bump-and-package",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "npm: bump-and-package (minor)",
+      "type": "shell",
+      "command": "npm run bump-and-package -- minor",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "npm: bump-and-package (major)",
+      "type": "shell",
+      "command": "npm run bump-and-package -- major",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "npm: publish",
+      "type": "npm",
+      "script": "publish",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "tfx: package (dev)",
+      "type": "shell",
+      "command": "npx tfx extension create --manifest-globs vss-extension-dev.json",
+      "problemMatcher": []
+    }
+  ]
+}

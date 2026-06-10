@@ -1,0 +1,43 @@
+{
+  "manifestVersion": 1,
+  "id": "azure-pull-request-builder",
+  "publisher": "armanossiloko",
+  "version": "1.0.0",
+  "name": "PR Builder (DEV)",
+  "description": "Rebuilds a pull request description from non-merge commit messages.",
+  "categories": [
+    "Azure Repos"
+  ],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "icons": {
+    "default": "images/icon.png"
+  },
+  "scopes": [
+    "vso.code_write"
+  ],
+  "baseUri": "https://localhost:3000",
+  "files": [
+    {
+      "path": "images",
+      "addressable": true
+    }
+  ],
+  "contributions": [
+    {
+      "id": "pr-description-tab",
+      "type": "ms.vss-web.tab",
+      "targets": [
+        "ms.vss-code-web.pr-tabs"
+      ],
+      "properties": {
+        "name": "Build Description",
+        "uri": "pr-description/pr-description.html",
+        "order": 99
+      }
+    }
+  ]
+}
